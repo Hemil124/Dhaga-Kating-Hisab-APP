@@ -6,6 +6,8 @@ import 'entries_screen.dart';
 import 'report_screen.dart';
 import 'package:provider/provider.dart';
 import '../theme/theme_provider.dart';
+import '../theme/language_provider.dart';
+import '../l10n/generated/app_localizations.dart';
 import 'give_work_screen.dart';
 import 'work_screen.dart';
 
@@ -123,7 +125,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Dashboard"),
+        title: Text(AppLocalizations.of(context)!.dashboard),
         actions: [
           // PopupMenuButton(
           //   onSelected: openMenu,
@@ -172,22 +174,30 @@ class _DashboardScreenState extends State<DashboardScreen> {
               } else if (value == "theme") {
                 Provider.of<ThemeProvider>(context, listen: false)
                     .toggleTheme();
+              } else if (value == "language") {
+                Provider.of<LanguageProvider>(context, listen: false)
+                    .toggleLanguage();
               }
             },
             itemBuilder: (context) {
               final isDark =
                   Provider.of<ThemeProvider>(context, listen: false).isDark;
+              final loc = AppLocalizations.of(context)!;
 
               return [
-                const PopupMenuItem(
+                PopupMenuItem(
                   value: "report",
-                  child: Text("Monthly Report"),
+                  child: Text(loc.report),
                 ),
                 PopupMenuItem(
                   value: "theme",
                   child: Text(
                     isDark ? "Light Mode ☀️" : "Dark Mode 🌙",
                   ),
+                ),
+                PopupMenuItem(
+                  value: "language",
+                  child: Text(loc.switchLanguage),
                 ),
               ];
             },
@@ -214,9 +224,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               color: Colors.white,
                             ),
                           ),
-                          const Text(
-                            "Workers",
-                            style: TextStyle(color: Colors.white),
+                          Text(
+                            AppLocalizations.of(context)!.workers,
+                            style: const TextStyle(color: Colors.white),
                           ),
                         ],
                       ),
@@ -238,9 +248,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               color: Colors.white,
                             ),
                           ),
-                          const Text(
-                            "Total Price",
-                            style: TextStyle(color: Colors.white),
+                          Text(
+                            AppLocalizations.of(context)!.amount,
+                            style: const TextStyle(color: Colors.white),
                           ),
                         ],
                       ),
@@ -262,7 +272,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             const SizedBox(height: 10),
             Expanded(
               child: filteredWorkers.isEmpty
-                  ? const Center(child: Text("No Workers"))
+                  ? Center(child: Text(AppLocalizations.of(context)!.noWorkers))
                   : ListView.builder(
                       itemCount: filteredWorkers.length,
                       itemBuilder: (context, index) {

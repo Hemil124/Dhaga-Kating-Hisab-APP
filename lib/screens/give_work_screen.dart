@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../database/db_helper.dart';
 import '../models/worker_model.dart';
+import '../services/notification_service.dart';
+import '../l10n/generated/app_localizations.dart';
 
 class GiveWorkScreen extends StatefulWidget {
   final Worker worker;
@@ -24,7 +26,7 @@ class _GiveWorkScreenState extends State<GiveWorkScreen> {
         rateController.text.trim().isEmpty ||
         noteController.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("All fields required")),
+        SnackBar(content: Text(AppLocalizations.of(context)!.allFieldsRequired)),
       );
       return;
     }
@@ -36,7 +38,7 @@ class _GiveWorkScreenState extends State<GiveWorkScreen> {
       rate = double.parse(rateController.text.trim());
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Invalid number format")),
+        SnackBar(content: Text(AppLocalizations.of(context)!.invalidNumberFormat)),
       );
       return;
     }
@@ -61,9 +63,16 @@ class _GiveWorkScreenState extends State<GiveWorkScreen> {
       "note": noteController.text.trim(),
     });
 
+    // Schedule local notification reminder
+    await NotificationService().scheduleNotification(
+      id: insertedId,
+      title: 'Work Return Due',
+      body: 'Work is due from ${widget.worker.name} ($pieces pieces)',
+      scheduledTime: estimatedDate,
+    );
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text("Work Assigned")),
+      SnackBar(content: Text(AppLocalizations.of(context)!.workAssigned)),
     );
 
     final workMap = {
@@ -146,6 +155,7 @@ class _GiveWorkScreenState extends State<GiveWorkScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.worker.name),
@@ -161,7 +171,7 @@ class _GiveWorkScreenState extends State<GiveWorkScreen> {
               keyboardType: TextInputType.number,
               decoration: InputDecoration(
                 hintText: "Enter pieces",
-                labelText: "Pieces",
+                labelText: loc.pieces,
                 prefixIcon: const Icon(Icons.inventory),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
@@ -177,7 +187,7 @@ class _GiveWorkScreenState extends State<GiveWorkScreen> {
               keyboardType: TextInputType.number,
               decoration: InputDecoration(
                 hintText: "Enter rate",
-                labelText: "Rate",
+                labelText: loc.rate,
                 prefixIcon: const Icon(Icons.currency_rupee),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
@@ -192,7 +202,7 @@ class _GiveWorkScreenState extends State<GiveWorkScreen> {
               controller: noteController,
               decoration: InputDecoration(
                 hintText: "Enter description",
-                labelText: "Note",
+                labelText: loc.note,
                 prefixIcon: const Icon(Icons.edit_note_rounded),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
@@ -205,14 +215,14 @@ class _GiveWorkScreenState extends State<GiveWorkScreen> {
             // 📅 GIVEN DATE
             ListTile(
               leading: const Icon(Icons.calendar_today),
-              title: Text('Given Date: ${givenDate.toString().substring(0, 10)}'),
+              title: Text('${loc.givenDate}: ${givenDate.toString().substring(0, 10)}'),
               onTap: () => pickDate(false),
             ),
 
             // ⏱️ ESTIMATED DATE & TIME
             ListTile(
               leading: const Icon(Icons.timer),
-              title: Text('Estimated: ${_formatDateTime12(estimatedDate)}'),
+              title: Text('${loc.estimatedDate}: ${_formatDateTime12(estimatedDate)}'),
               onTap: () => pickDate(true),
             ),
 
@@ -223,7 +233,7 @@ class _GiveWorkScreenState extends State<GiveWorkScreen> {
               width: double.infinity,
               child: ElevatedButton(
                 onPressed: saveWork,
-                child: const Text("Save Work"),
+                child: Text(loc.save),
               ),
             )
             ,

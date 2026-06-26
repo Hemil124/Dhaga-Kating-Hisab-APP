@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../database/db_helper.dart';
 import '../models/worker_model.dart';
 import 'entries_screen.dart';
+import '../l10n/generated/app_localizations.dart';
 
 class WorkersScreen extends StatefulWidget {
   final Worker? worker;
@@ -58,14 +59,14 @@ class _WorkersScreenState extends State<WorkersScreen> {
         addressController.text.isEmpty) {
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("All fields are required")),
+        SnackBar(content: Text(AppLocalizations.of(context)!.allFieldsRequired)),
       );
       return;
     }
 
     if (phoneController.text.length != 10) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Phone number must be exactly 10 digits")),
+        SnackBar(content: Text(AppLocalizations.of(context)!.phone10Digits)),
       );
       return;
     }
@@ -91,10 +92,11 @@ class _WorkersScreenState extends State<WorkersScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          widget.worker == null ? "Add Worker" : "Update Worker",
+          widget.worker == null ? loc.addWorker : loc.updateWorker,
         ),
       ),
       body: Column(
@@ -108,8 +110,8 @@ class _WorkersScreenState extends State<WorkersScreen> {
                 TextField(
                   controller: nameController,
                   decoration: InputDecoration(
-                    hintText: "Enter worker name",
-                    labelText: "Name",
+                    hintText: loc.enterWorkerName,
+                    labelText: loc.name,
                     prefixIcon: const Icon(Icons.person),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -122,8 +124,8 @@ class _WorkersScreenState extends State<WorkersScreen> {
                   controller: phoneController,
                   keyboardType: TextInputType.phone,
                   decoration: InputDecoration(
-                    hintText: "Enter phone number",
-                    labelText: "Phone",
+                    hintText: loc.enterPhoneNumber,
+                    labelText: loc.phone,
                     prefixIcon: const Icon(Icons.phone),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -135,8 +137,8 @@ class _WorkersScreenState extends State<WorkersScreen> {
                 TextField(
                   controller: addressController,
                   decoration: InputDecoration(
-                    hintText: "Enter address",
-                    labelText: "Address",
+                    hintText: loc.enterAddress,
+                    labelText: loc.address,
                     prefixIcon: const Icon(Icons.location_on),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -158,8 +160,8 @@ class _WorkersScreenState extends State<WorkersScreen> {
                     ),
                     onPressed: saveWorker,
                     child: Text(
-                      selectedWorker == null ? "Add Worker" : "Update Worker",
-                        style: TextStyle(color: Colors.white),
+                      selectedWorker == null ? loc.addWorker : loc.updateWorker,
+                        style: const TextStyle(color: Colors.white),
                     ),
                   ),
                 ),

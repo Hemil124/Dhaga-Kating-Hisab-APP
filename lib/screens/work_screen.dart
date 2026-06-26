@@ -3,6 +3,7 @@ import '../database/db_helper.dart';
 import '../models/worker_model.dart';
 import 'give_work_screen.dart';
 import 'entries_screen.dart';
+import '../l10n/generated/app_localizations.dart';
 
 class WorkScreen extends StatefulWidget {
   final Worker worker;
@@ -46,6 +47,7 @@ class _WorkScreenState extends State<WorkScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.worker.name),
@@ -68,16 +70,16 @@ class _WorkScreenState extends State<WorkScreen> {
         child: Column(
           children: [
 
-            const Text(
-              "Pending Works",
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            Text(
+              loc.pendingWorks,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
 
             const SizedBox(height: 10),
 
             Expanded(
               child: pending.isEmpty
-                  ? const Center(child: Text("Give Work Click On + Button"))
+                  ? Center(child: Text(loc.giveWorkHint))
                   : ListView.builder(
                 itemCount: pending.length,
                 itemBuilder: (_, i) {
@@ -103,7 +105,7 @@ class _WorkScreenState extends State<WorkScreen> {
                   final rateVal = w['rate'];
                   final rateDisplay = rateVal == null || rateVal.toString().isEmpty
                       ? ''
-                      : 'Rate: ₹${rateVal.toString()}';
+                      : '${loc.rate}: ₹${rateVal.toString()}';
 
                   return Card(
                     child: ListTile(
@@ -113,15 +115,15 @@ class _WorkScreenState extends State<WorkScreen> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text('Pieces: ${w['given_pieces']}'),
+                              Text('${loc.pieces}: ${w['given_pieces']}'),
                               if (rateDisplay.isNotEmpty) Text(rateDisplay),
                             ],
                           ),
                           if (note.isNotEmpty) ...[
-                            Text('Note: $note'),
+                            Text('${loc.note}: $note'),
                           ],
-                          Text('Date: ${w['given_date']}'),
-                          Text('Est: $estDisplay'),
+                          Text('${loc.date}: ${w['given_date']}'),
+                          Text('${loc.estimatedDate}: $estDisplay'),
                         ],
                       ),
                       trailing: IconButton(

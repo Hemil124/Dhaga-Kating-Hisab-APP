@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../database/db_helper.dart';
 import '../models/entry_model.dart';
 import '../models/worker_model.dart';
+import '../l10n/generated/app_localizations.dart';
 
 class EntriesScreen extends StatefulWidget {
   final Worker worker;
@@ -89,7 +90,7 @@ class _EntriesScreenState extends State<EntriesScreen> {
     if (piecesController.text.isEmpty ||
         rateController.text.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("All fields required")),
+        SnackBar(content: Text(AppLocalizations.of(context)!.allFieldsRequired)),
       );
       return;
     }
@@ -111,7 +112,7 @@ class _EntriesScreenState extends State<EntriesScreen> {
       });
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Entry Updated & Saved")),
+        SnackBar(content: Text(AppLocalizations.of(context)!.entryUpdated)),
       );
 
       Navigator.pop(context, true);
@@ -139,7 +140,7 @@ class _EntriesScreenState extends State<EntriesScreen> {
     }
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text("Work Completed & Saved")),
+      SnackBar(content: Text(AppLocalizations.of(context)!.workCompleted)),
     );
 
     Navigator.pop(context, true);
@@ -147,9 +148,10 @@ class _EntriesScreenState extends State<EntriesScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
-        title: Text(selectedEntry == null ? "Collect Work Entry" : "Update Collected Work Entry"),
+        title: Text(selectedEntry == null ? loc.collectWorkEntry : loc.updateWorkEntry),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(20),
           child: Padding(
@@ -176,8 +178,8 @@ class _EntriesScreenState extends State<EntriesScreen> {
                   controller: piecesController,
                   keyboardType: TextInputType.number,
                   decoration: InputDecoration(
-                    hintText: "Enter number of pieces",
-                    labelText: "Pieces",
+                    hintText: loc.enterPieces,
+                    labelText: loc.pieces,
                     prefixIcon: const Icon(Icons.inventory),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -189,8 +191,8 @@ class _EntriesScreenState extends State<EntriesScreen> {
                   controller: rateController,
                   keyboardType: TextInputType.number,
                   decoration: InputDecoration(
-                    hintText: "Enter rate per piece",
-                    labelText: "Rate",
+                    hintText: loc.enterRate,
+                    labelText: loc.rate,
                     prefixIcon: const Icon(Icons.currency_rupee),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -201,8 +203,8 @@ class _EntriesScreenState extends State<EntriesScreen> {
                 TextField(
                   controller: noteController,
                   decoration: InputDecoration(
-                    hintText: "Enter description / note",
-                    labelText: "Note",
+                    hintText: loc.enterNote,
+                    labelText: loc.note,
                     prefixIcon: const Icon(Icons.edit_note_rounded),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -265,10 +267,9 @@ class _EntriesScreenState extends State<EntriesScreen> {
                           ),
                         ),
                         child: Text(
-                          // If opening to complete pending work show "Complete Work"
                           selectedEntry == null
-                              ? (widget.workId != null ? "Complete Work" : "Add Entry")
-                              : "Update Work Entry",
+                              ? (widget.workId != null ? loc.completeWorkBtn : loc.addEntryBtn)
+                              : loc.updateWorkEntryBtn,
                           style: TextStyle(color: Colors.white),
                         ),
                       ),

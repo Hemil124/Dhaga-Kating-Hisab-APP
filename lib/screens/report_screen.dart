@@ -6,6 +6,7 @@ import 'entries_screen.dart';
 import 'dart:io';
 import 'package:excel/excel.dart' as ex;
 import 'package:open_filex/open_filex.dart';
+import '../l10n/generated/app_localizations.dart';
 
 
 class ReportScreen extends StatefulWidget {
@@ -163,9 +164,10 @@ class _ReportScreenState extends State<ReportScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
-        title: const Text("📅 Monthly Report"),
+        title: Text("📅 ${loc.monthlyReport}"),
       ),
       body: Column(
         children: [
@@ -186,7 +188,7 @@ class _ReportScreenState extends State<ReportScreen> {
               children: [
 
                 Text(
-                  "Select Worker",
+                  loc.selectWorker,
                   style: TextStyle(
                     color: Theme.of(context).colorScheme.onSurface,
                   ),
@@ -194,7 +196,7 @@ class _ReportScreenState extends State<ReportScreen> {
                 const SizedBox(height: 5),
 
                 DropdownButtonFormField<Worker>(
-                  hint: const Text("Select Workers"),
+                  hint: Text(loc.selectWorker),
                   value: selectedWorker,
                   decoration:
                   const InputDecoration(border: InputBorder.none),
@@ -227,7 +229,7 @@ class _ReportScreenState extends State<ReportScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            "Month",
+                            loc.month,
                             style: TextStyle(
                               color: Theme.of(context).colorScheme.onSurface,
                             ),
@@ -265,7 +267,7 @@ class _ReportScreenState extends State<ReportScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            "Year",
+                            loc.year,
                             style: TextStyle(
                               color: Theme.of(context).colorScheme.onSurface,
                             ),
@@ -318,7 +320,7 @@ class _ReportScreenState extends State<ReportScreen> {
                       ),
                     ),
                     onPressed: filterData,
-                    child: const Text("🔍 Filter"),
+                    child: Text("🔍 ${loc.filter}"),
                   ),
                 ),
 
@@ -336,7 +338,7 @@ class _ReportScreenState extends State<ReportScreen> {
                       ),
                     ),
                     onPressed: entries.isEmpty ? null : exportExcel,
-                    child: const Text("📊 Export Excel"),
+                    child: Text("📊 ${loc.generateExcel}"),
                   ),
                 ),
               ],
@@ -348,7 +350,7 @@ class _ReportScreenState extends State<ReportScreen> {
           // 📋 LIST
           Expanded(
             child: entries.isEmpty
-                ? const Center(child: Text("No Data"))
+                ? Center(child: Text(loc.noData))
                 : ListView.builder(
               itemCount: entries.length,
               itemBuilder: (context, index) {
@@ -403,7 +405,7 @@ class _ReportScreenState extends State<ReportScreen> {
 
                         Row(
                           children: [
-                            Text("Pieces: ${e.pieces}"),
+                            Text("${loc.pieces}: ${e.pieces}"),
                             const SizedBox(width: 20),
                             Text("₹${e.rate}"),
                             const Spacer(),
@@ -416,7 +418,7 @@ class _ReportScreenState extends State<ReportScreen> {
                         ),
 
                         const SizedBox(height: 5),
-                        Text("Note: ${e.note ?? ""}"),
+                        Text("${loc.note}: ${e.note ?? ""}"),
                       ],
                     ),
                   ),
@@ -431,7 +433,7 @@ class _ReportScreenState extends State<ReportScreen> {
             padding: const EdgeInsets.all(15),
             color: Theme.of(context).colorScheme.surface,
             child: Text(
-              "Total Amount: ₹${getTotalAmount()} (Pieces: ${getTotalPieces()})",
+              "${loc.totalAmountText} ₹${getTotalAmount()} (${loc.pieces}: ${getTotalPieces()})",
               textAlign: TextAlign.center,
               style: const TextStyle(
                 color: Colors.red,
